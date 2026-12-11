@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Nhập Môn Từ Con Số 0 — Làm Quen AI Agent &amp; Harness v2</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #111827;
+        font-family: 'Inter', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .scene-frame {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        padding: 40px 64px 118px 64px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .theme-dark {
+        background: #111827;
+        color: #f8fafc;
+      }
+
+      .theme-paper {
+        background: #fbf8f3;
+        color: #141821;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        flex-shrink: 0;
+      }
+
+      .eyebrow {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 33px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #c83e2b;
+      }
+
+      .theme-dark .eyebrow {
+        color: #f59e0b;
+      }
+
+      .slide-badge {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 32px;
+        font-weight: 700;
+        padding: 6px 18px;
+        border-radius: 999px;
+        background: #ede7dc;
+        color: #334155;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .theme-dark .slide-badge {
+        background: #1e293b;
+        color: #cbd5e1;
+        border: 1px solid #334155;
+      }
+
+      h1.hero-title {
+        font-size: 86px;
+        font-weight: 900;
+        line-height: 1.06;
+        letter-spacing: -0.025em;
+        color: #f8fafc;
+        margin-bottom: 18px;
+      }
+
+      h2.slide-title {
+        font-size: 56px;
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+        flex-shrink: 0;
+      }
+
+      .theme-paper h2.slide-title {
+        color: #141821;
+      }
+
+      .theme-dark h2.slide-title {
+        color: #f8fafc;
+      }
+
+      .lead {
+        font-size: 35px;
+        line-height: 1.24;
+        font-weight: 500;
+        margin-bottom: 14px;
+        flex-shrink: 0;
+      }
+
+      .theme-paper .lead {
+        color: #334155;
+      }
+
+      .theme-dark .lead {
+        color: #cbd5e1;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .three-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .three-col.above-hotspot {
+        flex: 0 0 auto;
+        height: 575px;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 2px solid #e5dfd3;
+        border-radius: 20px;
+        padding: 20px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card-accent-red {
+        border-top: 8px solid #c83e2b;
+      }
+
+      .card-accent-teal {
+        border-top: 8px solid #0f766e;
+      }
+
+      .card-accent-amber {
+        border-top: 8px solid #b45309;
+      }
+
+      .card-accent-navy {
+        border-top: 8px solid #1e293b;
+      }
+
+      .card-dark {
+        background: #1e293b;
+        border: 2px solid #334155;
+        border-radius: 20px;
+        padding: 20px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .card-title {
+        font-size: 40px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: #141821;
+      }
+
+      .theme-dark .card-title {
+        color: #f8fafc;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 28px;
+        font-weight: 800;
+        line-height: 1.18;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .pill-red {
+        background: #c83e2b;
+        color: #ffffff;
+      }
+
+      .pill-teal {
+        background: #0f766e;
+        color: #ffffff;
+      }
+
+      .pill-amber {
+        background: #fef3c7;
+        color: #92400e;
+        border: 2px solid #f59e0b;
+      }
+
+      .pill-navy {
+        background: #1e293b;
+        color: #f8fafc;
+      }
+
+      .bullet-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .bullet-list li {
+        font-size: 38px;
+        line-height: 1.24;
+        font-weight: 500;
+        padding-left: 34px;
+        position: relative;
+        color: #1e293b;
+      }
+
+      .bullet-list.tight-3 li {
+        font-size: 35px;
+        line-height: 1.22;
+      }
+
+      .bullet-list.tight-2 li {
+        font-size: 36px;
+        line-height: 1.22;
+      }
+
+      .theme-dark .bullet-list li,
+      .card-dark .bullet-list li {
+        color: #e2e8f0;
+      }
+
+      .card-dark .bullet-list li::before {
+        color: #f59e0b;
+      }
+
+      .bullet-list li::before {
+        content: '▸';
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-weight: 900;
+        color: #c83e2b;
+      }
+
+      .bullet-list.teal li::before {
+        color: #0f766e;
+      }
+
+      .bottom-strip {
+        margin-top: 14px;
+        background: #111827;
+        color: #f8fafc;
+        border-radius: 18px;
+        padding: 14px 24px;
+        font-size: 35px;
+        font-weight: 700;
+        line-height: 1.24;
+        max-width: 1792px;
+        flex-shrink: 0;
+      }
+
+      .frag {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      .frag.is-shown {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-top: 22px;
+      }
+
+      .stat-pill {
+        background: #1e293b;
+        border: 2px solid #334155;
+        border-radius: 18px;
+        padding: 20px 24px;
+      }
+
+      .stat-num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 44px;
+        font-weight: 800;
+        color: #f59e0b;
+        margin-bottom: 8px;
+      }
+
+      .stat-desc {
+        font-size: 34px;
+        font-weight: 600;
+        color: #e2e8f0;
+        line-height: 1.24;
+      }
+
+      .mono-inline {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-weight: 700;
+      }
+
+      .hotspot-banner {
+        position: absolute;
+        left: 64px;
+        top: 848px;
+        width: 1792px;
+        height: 96px;
+        background: #c83e2b;
+        border: 3px solid #991b1b;
+        border-radius: 18px;
+        padding: 0 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #ffffff;
+        cursor: pointer;
+      }
+
+      .hotspot-banner.teal {
+        background: #0f766e;
+        border-color: #115e59;
+      }
+
+      .hotspot-banner.navy {
+        background: #1e293b;
+        border-color: #334155;
+      }
+
+      .hotspot-banner-text {
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      .hotspot-banner-tag {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 27px;
+        font-weight: 800;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Visual AI Agent App Window Mockup (Slide 04) */
+      .app-window {
+        background: #0f172a;
+        border: 3px solid #334155;
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      .app-titlebar {
+        background: #1e293b;
+        padding: 8px 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 2px solid #334155;
+      }
+
+      .app-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+      }
+
+      .app-title-text {
+        margin-left: 8px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 26px;
+        font-weight: 700;
+        color: #cbd5e1;
+      }
+
+      .app-body {
+        display: grid;
+        grid-template-columns: 330px 1fr;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .app-sidebar {
+        background: #162033;
+        border-right: 2px solid #334155;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .app-zone-tag {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 24px;
+        font-weight: 800;
+        align-self: flex-start;
+      }
+
+      .app-tree-item {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 24px;
+        color: #e2e8f0;
+        padding: 6px 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .app-main {
+        padding: 12px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .app-chat {
+        background: #1e293b;
+        border: 2px solid #0f766e;
+        border-radius: 14px;
+        padding: 10px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .chat-bubble-user {
+        background: #0f766e;
+        color: #ffffff;
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-size: 26px;
+        font-weight: 600;
+        align-self: flex-end;
+      }
+
+      .chat-bubble-ai {
+        background: #0f172a;
+        color: #e2e8f0;
+        border: 1px solid #334155;
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-size: 26px;
+        line-height: 1.24;
+      }
+
+      .app-terminal {
+        background: #090d16;
+        border: 2px solid #f59e0b;
+        border-radius: 14px;
+        padding: 10px 14px;
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .term-line {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 23px;
+        color: #94a3b8;
+      }
+
+      .allow-btn {
+        align-self: flex-end;
+        background: #f59e0b;
+        color: #111827;
+        font-size: 26px;
+        font-weight: 900;
+        padding: 6px 16px;
+        border-radius: 10px;
+      }
+
+      /* 2x3 Vocab Grid (Slide 05) */
+      .vocab-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        height: 575px;
+        flex: 0 0 auto;
+      }
+
+      .vocab-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        flex: 1;
+      }
+
+      .vocab-card {
+        background: #ffffff;
+        border: 2px solid #e5dfd3;
+        border-left: 8px solid #0f766e;
+        border-radius: 18px;
+        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .vocab-card.warn {
+        border-left-color: #c83e2b;
+      }
+
+      .vocab-title {
+        font-size: 36px;
+        font-weight: 800;
+        color: #141821;
+        line-height: 1.16;
+      }
+
+      .vocab-desc {
+        font-size: 32px;
+        line-height: 1.22;
+        color: #334155;
+      }
+
+      /* 4-card Grid & Comparison Table for Branches */
+      .prompt-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        flex: 1;
+      }
+
+      .prompt-card {
+        background: #ffffff;
+        border: 2px solid #d6cfc2;
+        border-top: 8px solid #0f766e;
+        border-radius: 18px;
+        padding: 18px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .prompt-label {
+        font-size: 37px;
+        font-weight: 800;
+        color: #0f766e;
+        line-height: 1.18;
+      }
+
+      .prompt-quote {
+        font-size: 33px;
+        line-height: 1.24;
+        font-weight: 600;
+        color: #141821;
+        background: #f5f0e6;
+        padding: 12px 16px;
+        border-radius: 12px;
+        flex: 1;
+      }
+
+      .cmp-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        flex: 1;
+      }
+
+      .cmp-table th {
+        text-align: left;
+        font-size: 35px;
+        font-weight: 900;
+        padding: 12px 18px;
+        background: #111827;
+        color: #f8fafc;
+      }
+
+      .cmp-table th:first-child {
+        border-radius: 14px 0 0 14px;
+        width: 24%;
+      }
+
+      .cmp-table th:nth-child(2) {
+        background: #0f766e;
+        width: 38%;
+      }
+
+      .cmp-table th:last-child {
+        border-radius: 0 14px 14px 0;
+        background: #1e293b;
+        width: 38%;
+      }
+
+      .cmp-table td {
+        background: #ffffff;
+        padding: 12px 18px;
+        font-size: 33px;
+        line-height: 1.22;
+        color: #1e293b;
+        border-top: 2px solid #e5dfd3;
+        border-bottom: 2px solid #e5dfd3;
+        vertical-align: top;
+      }
+
+      .cmp-table td:first-child {
+        font-weight: 800;
+        color: #141821;
+        border-left: 2px solid #e5dfd3;
+        border-radius: 14px 0 0 14px;
+      }
+
+      .cmp-table td:last-child {
+        border-right: 2px solid #e5dfd3;
+        border-radius: 0 14px 14px 0;
+      }
+
+      .quote-box {
+        background: #f5f0e6;
+        border-left: 8px solid #0f766e;
+        border-radius: 14px;
+        padding: 16px 20px;
+        font-size: 34px;
+        line-height: 1.26;
+        font-weight: 600;
+        color: #141821;
+      }
+
+      .traffic-box {
+        border-radius: 14px;
+        padding: 12px 16px;
+        font-size: 34px;
+        line-height: 1.22;
+      }
+    </style>
+  </head>
+  <body
+    data-composition-id="main"
+    data-root="true"
+    data-start="0"
+    data-duration="130"
+    data-width="1920"
+    data-height="1080"
+  >
+    <script type="application/hyperframes-slideshow+json">
+      {
+        "slides": [
+          {
+            "sceneId": "zero-cover",
+            "notes": "Chào mừng học viên mới 100%! Bài học 10 phút này giải thích bằng tiếng Việt đời thường: Chat AI khác AI Agent thế nào, Antigravity/Claude Code/Codex là gì, và 5 bước bấm chuột làm quen từ con số 0."
+          },
+          {
+            "sceneId": "chat-vs-agent",
+            "fragments": [10.5, 11.0],
+            "notes": "Điểm mấu chốt để hiểu ngay: ChatGPT/Gemini web giống người tư vấn qua điện thoại; Antigravity/Claude Code giống nhân viên ngồi trực tiếp trên máy tính bạn."
+          },
+          {
+            "sceneId": "three-ai-names",
+            "fragments": [20.4, 20.8, 21.2],
+            "notes": "Giải thích 3 cái tên hay nghe: Antigravity (Khuyên dùng #1), Claude Code trong VS Code (Lựa chọn #2), Codex (không cần dùng). Bấm banner đỏ bên dưới để xem Bảng Chọn Nhanh 30 Giây.",
+            "hotspots": [
+              {
+                "id": "h-choose-app",
+                "label": "Mở Bảng Chọn Nhanh Antigravity vs Claude Code",
+                "target": "choose-app",
+                "region": { "x": 3, "y": 78, "w": 94, "h": 10 }
+              }
+            ]
+          },
+          {
+            "sceneId": "inside-the-app",
+            "fragments": [30.5, 31.0],
+            "notes": "Cho học viên nhìn trước 3 vùng của giao diện AI Agent để mở app lên không bị choáng bởi chữ tiếng Anh: Cây thư mục bên trái, Khung chat tiếng Việt chính giữa, và Hộp chạy lệnh kèm nút Allow phía dưới."
+          },
+          {
+            "sceneId": "computer-vocab",
+            "fragments": [40.5, 41.0],
+            "notes": "Dịch 6 thuật ngữ máy tính sang tiếng Việt bình dân: GitHub (Download ZIP), Workspace, Node.js/FFmpeg, Terminal, Skill/Harness và file .env. Bấm banner bên dưới để xử lý nỗi sợ màn hình đen.",
+            "hotspots": [
+              {
+                "id": "h-black-screen",
+                "label": "Xem hướng dẫn xử lý màn hình đen & cảnh báo Windows",
+                "target": "black-screen",
+                "region": { "x": 3, "y": 78, "w": 94, "h": 10 }
+              }
+            ]
+          },
+          {
+            "sceneId": "install-step-a",
+            "fragments": [50.5, 51.0],
+            "notes": "Cách tải và cài đặt không cần gõ dòng lệnh Git: cài 4 app miễn phí theo kiểu bấm Next -> Finish, sau đó lên GitHub bấm nút xanh Code -> Download ZIP rồi giải nén vào ổ D."
+          },
+          {
+            "sceneId": "install-step-b",
+            "fragments": [60.5, 61.0],
+            "notes": "Chạy nhấp đúp install.cmd rồi bootstrap-tools.cmd, sau đó đọc kết quả theo 3 màu đèn giao thông để biết máy đã sẵn sàng."
+          },
+          {
+            "sceneId": "first-conversation",
+            "fragments": [70.5, 71.0],
+            "notes": "Hướng dẫn 3 cú click mở thư mục bằng File -> Open Folder và câu chat tiếng Việt đầu tiên copy dán thẳng vào khung chat."
+          },
+          {
+            "sceneId": "safe-habits",
+            "fragments": [80.4, 80.8, 81.2],
+            "notes": "3 thói quen giúp người mới tuyệt đối an toàn: không lo hỏng file gốc, thử miễn phí bằng dry-run trước khi tốn tiền, và bí đâu hỏi AI đó. Bấm banner để mở 4 câu nhắn cứu nguy.",
+            "hotspots": [
+              {
+                "id": "h-beginner-prompts",
+                "label": "Xem 4 câu nhắn Cứu Nguy & Hỏi Đường cho người mới",
+                "target": "beginner-prompts",
+                "region": { "x": 3, "y": 78, "w": 94, "h": 10 }
+              }
+            ]
+          },
+          {
+            "sceneId": "ready-for-az",
+            "notes": "Chúc mừng học viên đã hoàn thành bước nhập môn! Bấm 'Chọn giáo trình khác' phía trên màn hình để sang ngay Bộ Thực Chiến A–Z (16 slide) hoặc đọc tài liệu 00A–06."
+          }
+        ],
+        "slideSequences": [
+          {
+            "id": "choose-app",
+            "label": "Bảng chọn nhanh Antigravity vs Claude Code",
+            "slides": [
+              {
+                "sceneId": "branch-choose-app",
+                "notes": "So sánh chi tiết Antigravity và Claude Code trên 4 tiêu chí dễ hiểu cho người không rành IT. Nhấn Backspace để quay về Slide 03."
+              }
+            ]
+          },
+          {
+            "id": "black-screen",
+            "label": "Giải thích màn hình đen & cảnh báo Windows",
+            "slides": [
+              {
+                "sceneId": "branch-black-screen",
+                "notes": "Trấn an 4 tình huống hay làm người mới giật mình (màn hình đen, Windows protected your PC, nút Allow, WARN màu vàng). Nhấn Backspace quay về Slide 05."
+              }
+            ]
+          },
+          {
+            "id": "beginner-prompts",
+            "label": "4 câu nhắn cứu nguy cho người mới 100%",
+            "slides": [
+              {
+                "sceneId": "branch-beginner-prompts",
+                "notes": "4 câu nhắn mẫu copy dán thẳng khi mới mở app lần đầu hoặc gặp lỗi. Nhấn Backspace quay về Slide 09."
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- SLIDE 1: ZERO COVER (0..10s) -->
+    <div id="scene-zero-cover" class="scene-frame theme-dark clip" data-hold data-composition-id="zero-cover" data-label="Bìa nhập môn từ số 0" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">NHẬP MÔN TỪ CON SỐ 0 • CHO NGƯỜI CHỈ MỚI BIẾT CHAT AI</span>
+        <span class="slide-badge">Slide 01 / 10</span>
+      </div>
+      <div style="margin-top: 18px; max-width: 1740px;">
+        <h1 class="hero-title">Chưa Biết Antigravity, Claude Code Hay Codex? Bắt Đầu Từ Đây!</h1>
+        <p class="lead" style="font-size: 38px; max-width: 1720px;">
+          Chỉ mới dùng ChatGPT hay Gemini trên web và chưa biết code? 10 slide này dẫn bạn từng bước bật trợ lý AI làm video bán sách trên chính máy tính của mình.
+        </p>
+      </div>
+      <div class="stat-row">
+        <div class="stat-pill">
+          <div class="stat-num">0 DÒNG CODE</div>
+          <div class="stat-desc">Không học lập trình — chỉ bấm chuột, giải nén &amp; gõ tiếng Việt.</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-num">10 PHÚT HIỂU RÕ</div>
+          <div class="stat-desc">Phân biệt Antigravity, Claude Code, Codex &amp; hết sợ màn hình đen.</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-num">NỐI THẲNG A–Z</div>
+          <div class="stat-desc">Học xong là đủ nền tảng chuyển sang Bộ Thực Chiến A–Z (16 slide).</div>
+        </div>
+      </div>
+      <div class="bottom-strip" style="margin-top: auto; background: #0f766e;">
+        Cách xem: Bấm mũi tên phải (→) mở từng ý · Thấy khung màu có ▶ thì bấm chuột vào để xem chi tiết!
+      </div>
+    </div>
+
+    <!-- SLIDE 2: CHAT AI WEB VS AI AGENT (10..20s) -->
+    <div id="scene-chat-vs-agent" class="scene-frame theme-paper clip" data-hold data-composition-id="chat-vs-agent" data-label="Chat AI vs AI Agent" data-start="10" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">PHẦN 1 • BƯỚC CHUYỂN TƯ DUY QUAN TRỌNG NHẤT</span>
+        <span class="slide-badge">Slide 02 / 10</span>
+      </div>
+      <h2 class="slide-title">Chat AI Web Khác Gì Với AI Agent Trên Máy Tính?</h2>
+      <p class="lead">Một bên là <strong>tư vấn qua điện thoại</strong>, bên kia là <strong>trợ lý ngồi ngay tại bàn làm việc của bạn</strong>:</p>
+      <div class="two-col">
+        <div class="card card-accent-red">
+          <div class="card-head">
+            <h3 class="card-title">ChatGPT / Gemini Web</h3>
+            <span class="pill pill-red">QUA ĐIỆN THOẠI</span>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>Chỉ trả lời bằng chữ:</strong> Viết kịch bản xong, bạn vẫn phải tự copy sang app khác.</li>
+            <li><strong>Không chạm vào máy bạn:</strong> Không tạo thư mục, không gọi giọng Vbee hay ghép <span class="mono-inline">.mp4</span>.</li>
+            <li><strong>Làm tay dễ sót:</strong> Hay quên đổi tên file, lệch phụ đề hoặc dính từ cấm Meta.</li>
+          </ul>
+        </div>
+        <div id="cva-right" class="card card-accent-teal frag">
+          <div class="card-head">
+            <h3 class="card-title">Antigravity / Claude Code</h3>
+            <span class="pill pill-teal">CÓ TAY CHÂN</span>
+          </div>
+          <ul class="bullet-list teal">
+            <li><strong>Vẫn nhắn tiếng Việt như chat:</strong> Nói việc cần làm, không cần nhớ lệnh máy.</li>
+            <li><strong>Làm thẳng trong thư mục sách:</strong> Tự tạo giọng Vbee, dựng CapCut hoặc xuất Master MP4.</li>
+            <li><strong>Luôn dừng xin phép:</strong> Chưa thu giọng hay xuất Ads khi bạn chưa gật đầu.</li>
+          </ul>
+        </div>
+      </div>
+      <div id="cva-bottom" class="bottom-strip frag">
+        Tóm lại: Bạn không cần học code — chỉ cần đổi chỗ chat từ web sang phần mềm AI có “tay chân”.
+      </div>
+    </div>
+
+    <!-- SLIDE 3: 3 AI NAMES (20..30s) + HOTSPOT -->
+    <div id="scene-three-ai-names" class="scene-frame theme-paper clip" data-hold data-composition-id="three-ai-names" data-label="Antigravity, Claude Code & Codex là gì?" data-start="20" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">PHẦN 1 • GIẢI MÃ 3 CÁI TÊN HAY NGHE NHẤT</span>
+        <span class="slide-badge">Slide 03 / 10</span>
+      </div>
+      <h2 class="slide-title">Antigravity, Claude Code &amp; Codex Là Gì? Chọn Cái Nào?</h2>
+      <p class="lead">Cả 3 đều là app chạy trợ lý AI trên máy tính, nhưng làm video bán sách bạn <strong>chỉ cần 1 app</strong>:</p>
+      <div class="three-col above-hotspot">
+        <div id="app-agy" class="card card-accent-teal frag">
+          <div class="card-head">
+            <h3 class="card-title">Antigravity</h3>
+            <span class="pill pill-teal">#1 DỄ NHẤT</span>
+          </div>
+          <ul class="bullet-list tight-3 teal">
+            <li><strong>App riêng của Google:</strong> Cài xong mở lên dùng ngay, giao diện trực quan.</li>
+            <li><strong>Tự nghe &amp; xem video:</strong> Tự kiểm <span class="mono-inline">.mp3</span> và <span class="mono-inline">.mp4</span> ở bước QC cuối.</li>
+            <li>Chạy mượt đủ Track A, B, C của Harness v2.</li>
+          </ul>
+        </div>
+        <div id="app-claude" class="card card-accent-navy frag">
+          <div class="card-head">
+            <h3 class="card-title">Claude Code</h3>
+            <span class="pill pill-navy">#2 VS CODE</span>
+          </div>
+          <ul class="bullet-list tight-3">
+            <li>Chạy trong <strong>VS Code</strong>, hợp nếu bạn sẵn gói Claude Pro/Max.</li>
+            <li>Mạnh lên kịch bản &amp; chạy tự động qua <span class="mono-inline">/book-content-harness-v2</span>.</li>
+            <li><strong>Lưu ý:</strong> Bước QC cuối bạn tự nghe <span class="mono-inline">.mp3</span> / xem <span class="mono-inline">.mp4</span> theo link AI gửi.</li>
+          </ul>
+        </div>
+        <div id="app-codex" class="card card-accent-amber frag">
+          <div class="card-head">
+            <h3 class="card-title">Codex</h3>
+            <span class="pill pill-amber">BỎ QUA</span>
+          </div>
+          <ul class="bullet-list tight-3">
+            <li>Công cụ lập trình chuyên sâu của hãng OpenAI (ChatGPT).</li>
+            <li><strong>Không bắt buộc</strong> trong quy trình làm video bán sách này.</li>
+            <li>Bạn chỉ cần chọn Antigravity hoặc Claude Code là đủ!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hotspot-banner">
+        <span class="hotspot-banner-text">▶ Phân vân chọn Antigravity hay Claude Code? Bấm vào đây xem Bảng Chọn Nhanh!</span>
+        <span class="hotspot-banner-tag">HOTSPOT • SO SÁNH</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: INSIDE THE APP UI MOCKUP (30..40s) -->
+    <div id="scene-inside-the-app" class="scene-frame theme-paper clip" data-hold data-composition-id="inside-the-app" data-label="Bên trong giao diện App AI" data-start="30" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">PHẦN 2 • BẢN ĐỒ MÀN HÌNH (MỞ APP LÊN KHÔNG BỊ CHOÁNG)</span>
+        <span class="slide-badge">Slide 04 / 10</span>
+      </div>
+      <h2 class="slide-title">Bên Trong Màn Hình Antigravity / VS Code Có Đúng 3 Ô</h2>
+      <p class="lead">Giao diện nhìn giống dân IT, nhưng thực ra bạn chỉ dùng chính <strong>3 khu vực màu</strong> sau:</p>
+      <div class="two-col" style="grid-template-columns: 1.12fr 0.88fr;">
+        <div class="app-window">
+          <div class="app-titlebar">
+            <span class="app-dot" style="background: #ef4444;"></span>
+            <span class="app-dot" style="background: #f59e0b;"></span>
+            <span class="app-dot" style="background: #22c55e;"></span>
+            <span class="app-title-text">Antigravity / VS Code — Content_DAYCON</span>
+          </div>
+          <div class="app-body">
+            <div class="app-sidebar">
+              <span class="app-zone-tag" style="background: #38bdf8; color: #0f172a;">① CÂY THƯ MỤC</span>
+              <div class="app-tree-item">📁 01-san-pham</div>
+              <div class="app-tree-item">📁 episodes/EP01</div>
+              <div class="app-tree-item">📄 AGENTS.md</div>
+              <div class="app-tree-item">📄 book.config.json</div>
+            </div>
+            <div class="app-main">
+              <div class="app-chat">
+                <span class="app-zone-tag" style="background: #0f766e; color: #ffffff;">② KHUNG CHAT TIẾNG VIỆT</span>
+                <div class="chat-bubble-user">Tạo giúp tôi tập EP01 nhé!</div>
+                <div class="chat-bubble-ai">Em đã tạo EP01 &amp; kiểm tra sạch từ cấm. Mời anh/chị xem duyệt G1 ạ.</div>
+              </div>
+              <div id="mock-terminal" class="app-terminal frag">
+                <span class="app-zone-tag" style="background: #f59e0b; color: #111827;">③ HỘP CHẠY LỆNH &amp; NÚT XIN PHÉP</span>
+                <div class="term-line">&gt; node bin/book-harness-v2.mjs init-episode</div>
+                <div class="term-line" style="color: #34d399;">✔ Đã tạo xong tại episodes/EP01/</div>
+                <div class="allow-btn">Allow / Chạy bước này</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card card-accent-navy">
+          <div class="card-head">
+            <h3 class="card-title">Cách Nhìn 3 Khu Vực</h3>
+            <span class="pill pill-navy">SIÊU DỄ</span>
+          </div>
+          <ul class="bullet-list tight-3 teal">
+            <li><strong>① Cây thư mục (trái):</strong> Ngăn kéo chứa file giọng &amp; video sách để bạn bấm mở.</li>
+            <li><strong>② Khung Chat (giữa):</strong> Y hệt ChatGPT/Zalo — 95% thời gian bạn chỉ gõ tiếng Việt ở đây!</li>
+            <li><strong>③ Hộp chạy lệnh &amp; Allow:</strong> AI xin phép chạy công cụ hộ bạn — đúng việc vừa dặn thì bấm <em>Allow</em>.</li>
+          </ul>
+        </div>
+      </div>
+      <div id="inside-bottom" class="bottom-strip frag">
+        Mẹo: Gặp chữ tiếng Anh lạ? Chụp màn hình dán vào chat bảo: “Giải thích bằng tiếng Việt dễ hiểu!”
+      </div>
+    </div>
+
+    <!-- SLIDE 5: 6 COMPUTER TERMS (40..50s) + HOTSPOT -->
+    <div id="scene-computer-vocab" class="scene-frame theme-paper clip" data-hold data-composition-id="computer-vocab" data-label="6 Khái niệm máy tính bình dân" data-start="40" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">PHẦN 2 • TỪ ĐIỂN ĐỜI THƯỜNG TRƯỚC KHI CÀI ĐẶT</span>
+        <span class="slide-badge">Slide 05 / 10</span>
+      </div>
+      <h2 class="slide-title">6 Thứ Nghe Lạ Nhưng Rất Dễ Hiểu Trước Khi Bấm Cài</h2>
+      <p class="lead">Hiểu lướt 6 từ này là bạn đủ tự tin tự tải &amp; mở bộ công cụ trên máy Windows:</p>
+      <div class="vocab-wrap">
+        <div class="vocab-row">
+          <div class="vocab-card">
+            <div class="vocab-title">1. GitHub &amp; Download ZIP</div>
+            <div class="vocab-desc"><strong>Kho chứa file miễn phí.</strong> Bấm nút xanh <em>Code → Download ZIP</em> tải về như file nén thường.</div>
+          </div>
+          <div class="vocab-card">
+            <div class="vocab-title">2. Thư mục (Workspace)</div>
+            <div class="vocab-desc"><strong>Thư mục riêng của 1 cuốn sách</strong>. Mở đúng thư mục này là trợ lý AI nhớ hết bối cảnh.</div>
+          </div>
+          <div class="vocab-card">
+            <div class="vocab-title">3. Node.js &amp; FFmpeg</div>
+            <div class="vocab-desc"><strong>2 bộ máy chạy ngầm:</strong> giúp nút tự động &amp; cắt ghép video hoạt động. Cài 1 lần rồi quên đi!</div>
+          </div>
+        </div>
+        <div id="vocab-row-2" class="vocab-row frag">
+          <div class="vocab-card warn">
+            <div class="vocab-title">4. Màn hình đen (Terminal)</div>
+            <div class="vocab-desc"><strong>Bảng chữ tiến độ khi chạy <span class="mono-inline">.cmd</span></strong> — hoàn toàn không phải virus! Đợi 10–30 giây tự xong.</div>
+          </div>
+          <div class="vocab-card">
+            <div class="vocab-title">5. Skill &amp; Harness</div>
+            <div class="vocab-desc"><strong>Sổ tay nghề &amp; Dây chuyền</strong> giúp AI làm video đúng chuẩn và có trạm khóa bảo vệ.</div>
+          </div>
+          <div class="vocab-card warn">
+            <div class="vocab-title">6. File .env (Chìa khóa)</div>
+            <div class="vocab-desc"><strong>Nơi ghi mật khẩu giọng Vbee</strong> trên máy bạn. Để trống vẫn chạy thử nháp 0 đồng!</div>
+          </div>
+        </div>
+      </div>
+      <div id="vocab-hotspot-bar" class="hotspot-banner navy frag">
+        <span class="hotspot-banner-text">▶ Sợ màn hình đen hoặc bảng xanh “Windows protected your PC”? Bấm vào đây xem ngay!</span>
+        <span class="hotspot-banner-tag">HOTSPOT • GIẢI NGỐ</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: INSTALL STEP A (50..60s) -->
+    <div id="scene-install-step-a" class="scene-frame theme-paper clip" data-hold data-composition-id="install-step-a" data-label="Cài đặt Bước 1–2 (Không dùng Git)" data-start="50" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">PHẦN 3 • THỰC HÀNH CÀI ĐẶT TRÊN WINDOWS (1/2)</span>
+        <span class="slide-badge">Slide 06 / 10</span>
+      </div>
+      <h2 class="slide-title">Bước 1–2: Cài App Nền &amp; Tải ZIP (Không Cần Biết Git)</h2>
+      <p class="lead">Toàn bộ bước này chỉ dùng chuột trái — tuyệt đối không cần gõ dòng lệnh:</p>
+      <div class="two-col">
+        <div class="card card-accent-teal">
+          <div class="card-head">
+            <h3 class="card-title">Bước 1: Cài 4 Phần Mềm</h3>
+            <span class="pill pill-teal">NEXT → FINISH</span>
+          </div>
+          <ul class="bullet-list tight-2 teal">
+            <li><strong>App AI (chọn 1):</strong> <strong>Antigravity</strong> (Google) hoặc <strong>VS Code + Claude Code</strong>.</li>
+            <li><strong>Node.js LTS:</strong> Tải tại <span class="mono-inline">nodejs.org</span>, bấm <em>Next → Install</em>.</li>
+            <li><strong>CapCut Desktop:</strong> Phần mềm dựng video trên Windows.</li>
+            <li><strong>FFmpeg:</strong> Máy tự kiểm tra và nhắc cài hộ ở Bước 3.</li>
+          </ul>
+        </div>
+        <div id="stepa-right" class="card card-accent-navy frag">
+          <div class="card-head">
+            <h3 class="card-title">Bước 2: Tải ZIP GitHub</h3>
+            <span class="pill pill-navy">KHÔNG CẦN GIT</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Mở web: <span class="mono-inline">github.com/moulasilz/book-content-harness-v2</span></li>
+            <li>Bấm nút xanh <strong>&lt;&gt; Code</strong> → chọn <strong>Download ZIP</strong>.</li>
+            <li>Chuột phải file <span class="mono-inline">.zip</span> → <strong>Extract All...</strong> vào <span class="mono-inline">D:\book-content-harness-v2</span>.</li>
+          </ul>
+        </div>
+      </div>
+      <div id="stepa-bottom" class="bottom-strip frag">
+        Mẹo: Giải nén gọn vào ổ D:\book-content-harness-v2 — tránh bỏ sâu trong OneDrive hay Desktop.
+      </div>
+    </div>
+
+    <!-- SLIDE 7: INSTALL STEP B (60..70s) -->
+    <div id="scene-install-step-b" class="scene-frame theme-paper clip" data-hold data-composition-id="install-step-b" data-label="Cài đặt Bước 3–4 (Nhấp đúp .cmd)" data-start="60" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">PHẦN 3 • THỰC HÀNH CÀI ĐẶT TRÊN WINDOWS (2/2)</span>
+        <span class="slide-badge">Slide 07 / 10</span>
+      </div>
+      <h2 class="slide-title">Bước 3–4: Nhấp Đúp File Cài &amp; Đọc Đèn Kết Quả 3 Màu</h2>
+      <p class="lead">Mở thư mục vừa giải nén — mọi thiết lập được gom thành file chạy 1 chạm:</p>
+      <div class="two-col">
+        <div class="card card-accent-navy">
+          <div class="card-head">
+            <h3 class="card-title">Bước 3: Chạy 2 File</h3>
+            <span class="pill pill-navy">NHẤP ĐÚP</span>
+          </div>
+          <ul class="bullet-list teal">
+            <li>Nhấp đúp <strong><span class="mono-inline">install.cmd</span></strong> → tự cài Skill cho cả Antigravity lẫn Claude Code và tạo file <span class="mono-inline">.env</span>.</li>
+            <li>Mở <span class="mono-inline">scripts\</span> → nhấp đúp <strong><span class="mono-inline">bootstrap-tools.cmd</span></strong> tải 4 bộ tool sạch.</li>
+            <li>Chờ chữ ngừng chạy và báo hoàn tất rồi bấm phím bất kỳ để đóng.</li>
+          </ul>
+        </div>
+        <div id="stepb-right" class="card card-accent-teal frag">
+          <div class="card-head">
+            <h3 class="card-title">Bước 4: Đọc 3 Màu Đèn</h3>
+            <span class="pill pill-teal">DOCTOR</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="traffic-box" style="background: #ecfdf5; border-left: 8px solid #0f766e;">
+              <strong style="color: #065f46;">XANH (<span class="mono-inline">missing: 0</span>):</strong> Đủ 100% đồ nghề, sẵn sàng làm video!
+            </div>
+            <div class="traffic-box" style="background: #fffbeb; border-left: 8px solid #d97706;">
+              <strong style="color: #92400e;">VÀNG (<span class="mono-inline">WARN VBEE_*</span>):</strong> Bình thường! Chưa điền mã Vbee vẫn chạy thử nháp 0 đồng.
+            </div>
+            <div class="traffic-box" style="background: #fef2f2; border-left: 8px solid #c83e2b;">
+              <strong style="color: #991b1b;">ĐỎ (<span class="mono-inline">MISSING</span>):</strong> Thiếu app nền (như FFmpeg) — dán dòng đỏ vào chat nhờ AI cài!
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="stepb-bottom" class="bottom-strip frag">
+        Thấy bảng xanh “Windows protected your PC”? Bấm chữ nhỏ “More info” → rồi bấm nút “Run anyway”.
+      </div>
+    </div>
+
+    <!-- SLIDE 8: FIRST CONVERSATION (70..80s) -->
+    <div id="scene-first-conversation" class="scene-frame theme-paper clip" data-hold data-composition-id="first-conversation" data-label="Cuộc hội thoại đầu tiên với AI" data-start="70" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">PHẦN 3 • LẦN ĐẦU NÓI CHUYỆN VỚI AI AGENT</span>
+        <span class="slide-badge">Slide 08 / 10</span>
+      </div>
+      <h2 class="slide-title">Bước 5: Mở Thư Mục &amp; Gửi Câu Chat Tiếng Việt Đầu Tiên</h2>
+      <p class="lead">Tạo thư mục trống <span class="mono-inline">D:\My_Book_Videos</span> rồi bấm đúng 3 cú click sau:</p>
+      <div class="two-col">
+        <div class="card card-accent-navy">
+          <div class="card-head">
+            <h3 class="card-title">3 Click Mở Thư Mục</h3>
+            <span class="pill pill-navy">OPEN FOLDER</span>
+          </div>
+          <ul class="bullet-list teal">
+            <li><strong>1.</strong> Mở <strong>Antigravity</strong> (hoặc mở <strong>VS Code</strong> → bấm icon Claude Code bên trái).</li>
+            <li><strong>2.</strong> Chọn <strong>File → Open Folder</strong> → trỏ tới thư mục <span class="mono-inline">D:\My_Book_Videos</span>.</li>
+            <li><strong>3.</strong> Dán câu mẫu bên phải vào <strong>Khung Chat</strong> rồi bấm phím <strong>Enter</strong>!</li>
+          </ul>
+        </div>
+        <div id="first-quote-card" class="card card-accent-teal frag">
+          <div class="card-head">
+            <h3 class="card-title">Câu Mẫu Copy Dán Ngay</h3>
+            <span class="pill pill-teal">DÁN LÀ CHẠY</span>
+          </div>
+          <div class="quote-box">
+            “Chào trợ lý! Tôi mới dùng lần đầu, chưa biết code. Hãy dùng <strong>book-content-harness-v2</strong> kiểm tra máy rồi tạo sách <strong>[Tên Sách]</strong>, mã <strong>BOOK01</strong> theo <strong>Track B</strong>. Hãy hướng dẫn từng bước bằng tiếng Việt thật dễ hiểu!”
+          </div>
+          <ul class="bullet-list tight-3">
+            <li>AI tự kiểm tra máy, lập đủ thư mục và hỏi ý kiến bạn bằng tiếng Việt!</li>
+          </ul>
+        </div>
+      </div>
+      <div id="first-bottom" class="bottom-strip frag">
+        Mẹo: Luôn dặn AI “nói dễ hiểu như cho người mới và hỏi ý kiến tôi trước khi chạy bước tốn tiền”.
+      </div>
+    </div>
+
+    <!-- SLIDE 9: 3 SAFE HABITS (80..90s) + HOTSPOT -->
+    <div id="scene-safe-habits" class="scene-frame theme-paper clip" data-hold data-composition-id="safe-habits" data-label="3 Thói quen dùng AI an toàn" data-start="80" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">PHẦN 3 • DÙNG AI TỰ TIN KHÔNG SỢ HỎNG MÁY HAY MẤT TIỀN</span>
+        <span class="slide-badge">Slide 09 / 10</span>
+      </div>
+      <h2 class="slide-title">3 Thói Quen An Toàn Tuyệt Đối Cho Người Mới 100%</h2>
+      <p class="lead">Hệ thống đã khóa sẵn hàng rào bảo vệ — cứ thoải mái thử nghiệm mà không sợ hỏng gì:</p>
+      <div class="three-col above-hotspot">
+        <div id="safe-file" class="card card-accent-teal frag">
+          <div class="card-head">
+            <h3 class="card-title">1. Không Hỏng File</h3>
+            <span class="pill pill-teal">FILE GỐC YÊN</span>
+          </div>
+          <ul class="bullet-list tight-3 teal">
+            <li>Ghép clip, khử ồn hay tạo giọng đều xuất file mới — <strong>giữ nguyên 100% video gốc</strong>.</li>
+            <li>Mỗi cuốn sách nằm 1 thư mục riêng, không bị lẫn file.</li>
+          </ul>
+        </div>
+        <div id="safe-money" class="card card-accent-red frag">
+          <div class="card-head">
+            <h3 class="card-title">2. Khóa Chặn Ví</h3>
+            <span class="pill pill-red">0 ĐỒNG NHÁP</span>
+          </div>
+          <ul class="bullet-list tight-3">
+            <li>Chạy thử nháp (<span class="mono-inline">--dry-run</span>) xem trước lịch &amp; thời lượng 0 đồng.</li>
+            <li>Khóa cứng <strong>Gate 1</strong> chặn thu giọng/tạo cảnh AI khi chưa duyệt.</li>
+          </ul>
+        </div>
+        <div id="safe-help" class="card card-accent-navy frag">
+          <div class="card-head">
+            <h3 class="card-title">3. Bí Đâu Hỏi Đó</h3>
+            <span class="pill pill-navy">DẠY ĐƯỢC AI</span>
+          </div>
+          <ul class="bullet-list tight-3 teal">
+            <li>Gặp lỗi đỏ hay chữ lạ? Dán thẳng vào chat để AI dịch &amp; sửa.</li>
+            <li>Có video hay? Gửi AI &amp; nhắn <em>“Hãy học cách làm”</em> cho các tập sau!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hotspot-banner teal">
+        <span class="hotspot-banner-text">▶ Bấm vào đây lấy ngay 4 Câu Nhắn “Cứu Nguy &amp; Hỏi Đường” cho người mới 100%!</span>
+        <span class="hotspot-banner-tag">HOTSPOT • 4 CÂU MẪU</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: READY FOR STANDARD A-Z (90..100s) -->
+    <div id="scene-ready-for-az" class="scene-frame theme-dark clip" data-hold data-composition-id="ready-for-az" data-label="Sẵn sàng sang Bộ Thực Chiến A–Z" data-start="90" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">CHÚC MỪNG HOÀN THÀNH NHẬP MÔN • BƯỚC TIẾP THEO</span>
+        <span class="slide-badge">Slide 10 / 10</span>
+      </div>
+      <h2 class="slide-title">Sẵn Sàng Sang Quy Trình Sản Xuất Video A–Z Hoàn Chỉnh!</h2>
+      <p class="lead">Bạn đã hiểu AI Agent, cài xong máy và biết nhắn giao việc. Làm tiếp 3 việc sau ngay hôm nay:</p>
+      <div class="three-col">
+        <div class="card-dark" style="border-top: 8px solid #f59e0b;">
+          <div class="card-head">
+            <h3 class="card-title">1. Xem Bộ 16 Slide</h3>
+            <span class="pill pill-amber">CHẶNG KẾ</span>
+          </div>
+          <ul class="bullet-list tight-3">
+            <li>Bấm nút <strong>“← Chọn giáo trình khác”</strong> mép trên để mở <strong>Bộ Thực Chiến A–Z (16 slide)</strong>.</li>
+            <li>Nắm trọn 6 Cổng G0–G5, Research Douyin, Vbee, CapCut &amp; Ads.</li>
+          </ul>
+        </div>
+        <div class="card-dark" style="border-top: 8px solid #38bdf8;">
+          <div class="card-head">
+            <h3 class="card-title">2. Tra Sổ Tay Chữ</h3>
+            <span class="pill pill-navy">00A → 06</span>
+          </div>
+          <ul class="bullet-list tight-3">
+            <li>Mở <span class="mono-inline">docs/huong-dan-nguoi-moi/</span> đọc thêm bài <span class="mono-inline">00A</span>, <span class="mono-inline">03</span> (19 câu nhắn) &amp; <span class="mono-inline">04</span> (10 lỗi hay gặp).</li>
+          </ul>
+        </div>
+        <div class="card-dark" style="border-top: 8px solid #34d399;">
+          <div class="card-head">
+            <h3 class="card-title">3. Chạy Nháp EP01</h3>
+            <span class="pill pill-teal">0 ĐỒNG</span>
+          </div>
+          <ul class="bullet-list tight-3">
+            <li>Mở app AI trong thư mục sách, tạo thử tập <span class="mono-inline">EP01</span> bằng chế độ <span class="mono-inline">dry-run</span> miễn phí!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom-strip" style="background: #0f766e;">
+        Bấm “← Chọn giáo trình khác” phía trên trình duyệt để mở ngay Giáo Trình Thực Chiến A–Z (16 slide)!
+      </div>
+    </div>
+
+    <!-- BRANCH 1: CHOOSE APP TABLE (100..110s) -->
+    <div id="scene-branch-choose-app" class="scene-frame theme-paper clip" data-hold data-composition-id="branch-choose-app" data-label="Nhánh: Chọn Antigravity hay Claude Code" data-start="100" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">NHÁNH ĐÀO SÂU • BẢNG CHỌN NHANH 30 GIÂY</span>
+        <span class="slide-badge" style="background: #111827; color: #f59e0b;">Bấm Backspace về Slide 03</span>
+      </div>
+      <h2 class="slide-title">So Sánh Nhanh: Nên Dùng Antigravity Hay Claude Code?</h2>
+      <p class="lead">Cả hai đều chạy chuẩn bộ công cụ Harness v2.4 — chọn theo thói quen của bạn:</p>
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>Tiêu chí</th>
+            <th>Antigravity (#1 Khuyên dùng)</th>
+            <th>Claude Code (trong VS Code)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Độ dễ mới làm</td>
+            <td><strong>Rất dễ:</strong> 1 app riêng, mở lên là thấy ngay chat &amp; thư mục.</td>
+            <td><strong>Dễ vừa:</strong> Cài VS Code trước rồi cài tiện ích Claude Code.</td>
+          </tr>
+          <tr>
+            <td>Kiểm tra Video G5</td>
+            <td><strong>Tự nghe &amp; xem:</strong> AI tự mở nghe <span class="mono-inline">.mp3</span> và xem <span class="mono-inline">.mp4</span> cùng bạn.</td>
+            <td><strong>Gửi link bạn kiểm:</strong> AI soi thông số + ảnh rồi gửi link <span class="mono-inline">.mp3/.mp4</span> bạn nghe.</td>
+          </tr>
+          <tr>
+            <td>Video Chữ Động</td>
+            <td>Chạy mượt bằng Plugin HyperFrames gắn sẵn.</td>
+            <td>Chạy đầy đủ qua <span class="mono-inline">npx hyperframes</span> + <span class="mono-inline">/book-content-harness-v2</span>.</td>
+          </tr>
+          <tr>
+            <td>Hợp với ai?</td>
+            <td><strong>Người mới 100%</strong> muốn gọn nhẹ trong 1 ứng dụng duy nhất.</td>
+            <td>Người đang có sẵn gói <strong>Claude Pro/Max</strong> hoặc quen VS Code.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="bottom-strip" style="background: #0f766e;">
+        Chưa cài app nào? Cứ dùng Antigravity trước — sau đổi sang Claude Code vẫn dùng chung 100% file sách!
+      </div>
+    </div>
+
+    <!-- BRANCH 2: BLACK SCREEN & WARNINGS (110..120s) -->
+    <div id="scene-branch-black-screen" class="scene-frame theme-paper clip" data-hold data-composition-id="branch-black-screen" data-label="Nhánh: Giải ngố màn hình đen & cảnh báo" data-start="110" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">NHÁNH ĐÀO SÂU • 4 TÌNH HUỐNG HAY LÀM NGƯỜI MỚI GIẬT MÌNH</span>
+        <span class="slide-badge" style="background: #111827; color: #f59e0b;">Bấm Backspace về Slide 05</span>
+      </div>
+      <h2 class="slide-title">Gặp Màn Hình Đen Hoặc Cảnh Báo Windows? Bình Tĩnh!</h2>
+      <p class="lead">Cả 4 hiện tượng dưới đây đều <strong>an toàn 100%</strong> — làm đúng như hướng dẫn bên dưới:</p>
+      <div class="prompt-grid">
+        <div class="prompt-card" style="border-top-color: #1e293b;">
+          <div class="prompt-label" style="color: #1e293b;">1. Cửa sổ đen chữ trắng tự bật</div>
+          <div class="prompt-quote">Đây là bảng tiến độ của <strong>install.cmd</strong> / <strong>bootstrap-tools.cmd</strong> đang cài công cụ hộ bạn. Đợi 10–30 giây chữ dừng rồi đóng.</div>
+        </div>
+        <div class="prompt-card" style="border-top-color: #0f766e;">
+          <div class="prompt-label" style="color: #0f766e;">2. Bảng xanh “Windows protected...”</div>
+          <div class="prompt-quote">Windows hỏi xác nhận file <span class="mono-inline">.cmd</span> mới tải. Bấm chữ nhỏ <strong>More info</strong> → rồi bấm nút <strong>Run anyway</strong> để tiếp tục cài.</div>
+        </div>
+        <div class="prompt-card" style="border-top-color: #b45309;">
+          <div class="prompt-label" style="color: #b45309;">3. App hỏi “Allow / Run command?”</div>
+          <div class="prompt-quote">AI xin phép chạy công cụ tạo thư mục hoặc dựng video giúp bạn. Thấy đúng việc vừa nhờ thì bấm <strong>Allow</strong>.</div>
+        </div>
+        <div class="prompt-card" style="border-top-color: #c83e2b;">
+          <div class="prompt-label" style="color: #c83e2b;">4. Chữ vàng “WARN” ở dòng VBEE_*</div>
+          <div class="prompt-quote">Không phải lỗi! Chỉ là bạn chưa điền chìa khóa giọng Vbee vào <span class="mono-inline">.env</span> — vẫn làm kịch bản &amp; chạy thử nháp miễn phí.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRANCH 3: BEGINNER RESCUE PROMPTS (120..130s) -->
+    <div id="scene-branch-beginner-prompts" class="scene-frame theme-paper clip" data-hold data-composition-id="branch-beginner-prompts" data-label="Nhánh: 4 câu nhắn cứu nguy cho người mới" data-start="120" data-duration="10" data-width="1920" data-height="1080">
+      <div class="topbar">
+        <span class="eyebrow">NHÁNH ĐÀO SÂU • BỘ 4 CÂU NHẮN “CỨU NGUY &amp; HỎI ĐƯỜNG”</span>
+        <span class="slide-badge" style="background: #111827; color: #f59e0b;">Bấm Backspace về Slide 09</span>
+      </div>
+      <h2 class="slide-title">4 Câu Nhắn Tiếng Việt Cho Người Chưa Biết Gì (Copy Là Dùng)</h2>
+      <p class="lead">Mỗi khi bị kẹt, gặp thông báo lạ hoặc quên bước tiếp theo, copy đúng câu hợp tình huống dán vào chat:</p>
+      <div class="prompt-grid">
+        <div class="prompt-card">
+          <div class="prompt-label">1. Mới mở app lần đầu chưa biết gì</div>
+          <div class="prompt-quote">“Tôi mới dùng lần đầu, chưa biết code. Kiểm tra xem máy đủ đồ nghề Harness v2 chưa và chỉ tôi bước làm đầu tiên thật dễ hiểu.”</div>
+        </div>
+        <div class="prompt-card" style="border-top-color: #c83e2b;">
+          <div class="prompt-label" style="color: #c83e2b;">2. Gặp chữ đỏ hoặc tiếng Anh lạ</div>
+          <div class="prompt-quote">“Tôi gặp thông báo này [dán lỗi / gửi ảnh]. Dịch sang tiếng Việt đời thường xem bị gì và sửa luôn giúp tôi nhé!”</div>
+        </div>
+        <div class="prompt-card" style="border-top-color: #1e293b;">
+          <div class="prompt-label" style="color: #1e293b;">3. Muốn chạy thử nháp không mất tiền</div>
+          <div class="prompt-quote">“Chạy thử tập EP01 ở chế độ nháp miễn phí (dry-run), tuyệt đối chưa thu giọng thật hay tạo cảnh tốn tiền.”</div>
+        </div>
+        <div class="prompt-card" style="border-top-color: #b45309;">
+          <div class="prompt-label" style="color: #b45309;">4. Hôm sau mở lại, quên đang làm tới đâu</div>
+          <div class="prompt-quote">“Kiểm tra trạng thái dự án sách và tập EP01 đang dừng ở cổng nào, tiếp theo tôi cần duyệt hay gửi gì cho bạn?”</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Root timeline & deterministic slideshow visibility controller -->
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        var TOTAL_SECONDS = 130;
+        var FPS = 30;
+
+        var tl = gsap.timeline({ paused: true });
+        tl.to({}, { duration: TOTAL_SECONDS });
+        window.__timelines['main'] = tl;
+
+        var scenes = [
+          { id: 'zero-cover', domId: 'scene-zero-cover', start: 0, duration: 10 },
+          { id: 'chat-vs-agent', domId: 'scene-chat-vs-agent', start: 10, duration: 10 },
+          { id: 'three-ai-names', domId: 'scene-three-ai-names', start: 20, duration: 10 },
+          { id: 'inside-the-app', domId: 'scene-inside-the-app', start: 30, duration: 10 },
+          { id: 'computer-vocab', domId: 'scene-computer-vocab', start: 40, duration: 10 },
+          { id: 'install-step-a', domId: 'scene-install-step-a', start: 50, duration: 10 },
+          { id: 'install-step-b', domId: 'scene-install-step-b', start: 60, duration: 10 },
+          { id: 'first-conversation', domId: 'scene-first-conversation', start: 70, duration: 10 },
+          { id: 'safe-habits', domId: 'scene-safe-habits', start: 80, duration: 10 },
+          { id: 'ready-for-az', domId: 'scene-ready-for-az', start: 90, duration: 10 },
+          { id: 'branch-choose-app', domId: 'scene-branch-choose-app', start: 100, duration: 10 },
+          { id: 'branch-black-screen', domId: 'scene-branch-black-screen', start: 110, duration: 10 },
+          { id: 'branch-beginner-prompts', domId: 'scene-branch-beginner-prompts', start: 120, duration: 10 }
+        ];
+
+        var fragmentItems = [
+          { time: 10.5, id: 'cva-right' },
+          { time: 11.0, id: 'cva-bottom' },
+          { time: 20.4, id: 'app-agy' },
+          { time: 20.8, id: 'app-claude' },
+          { time: 21.2, id: 'app-codex' },
+          { time: 30.5, id: 'mock-terminal' },
+          { time: 31.0, id: 'inside-bottom' },
+          { time: 40.5, id: 'vocab-row-2' },
+          { time: 41.0, id: 'vocab-hotspot-bar' },
+          { time: 50.5, id: 'stepa-right' },
+          { time: 51.0, id: 'stepa-bottom' },
+          { time: 60.5, id: 'stepb-right' },
+          { time: 61.0, id: 'stepb-bottom' },
+          { time: 70.5, id: 'first-quote-card' },
+          { time: 71.0, id: 'first-bottom' },
+          { time: 80.4, id: 'safe-file' },
+          { time: 80.8, id: 'safe-money' },
+          { time: 81.2, id: 'safe-help' }
+        ];
+
+        function updateVisibility(rawT) {
+          var t = typeof rawT === 'number' && !isNaN(rawT) ? rawT : 0;
+          if (t < 0) t = 0;
+          if (t >= TOTAL_SECONDS) t = TOTAL_SECONDS - 0.001;
+
+          for (var i = 0; i < scenes.length; i++) {
+            var s = scenes[i];
+            var el = document.getElementById(s.domId);
+            if (!el) continue;
+            var active = t >= s.start && t < s.start + s.duration;
+            el.style.opacity = active ? '1' : '0';
+            el.style.visibility = active ? 'visible' : 'hidden';
+            el.style.pointerEvents = active ? 'auto' : 'none';
+          }
+
+          for (var f = 0; f < fragmentItems.length; f++) {
+            var frag = fragmentItems[f];
+            var fragEl = document.getElementById(frag.id);
+            if (!fragEl) continue;
+            if (t >= frag.time) {
+              fragEl.classList.add('is-shown');
+            } else {
+              fragEl.classList.remove('is-shown');
+            }
+          }
+        }
+
+        window.__hfSetTime = updateVisibility;
+        updateVisibility(0);
+
+        tl.eventCallback('onUpdate', function () {
+          updateVisibility(tl.time());
+        });
+
+        function postTimeline() {
+          try {
+            parent.postMessage(
+              {
+                source: 'hf-preview',
+                type: 'timeline',
+                durationInFrames: TOTAL_SECONDS * FPS,
+                scenes: scenes.map(function (s) {
+                  return { id: s.id, start: s.start, duration: s.duration };
+                })
+              },
+              '*'
+            );
+          } catch (e) {
+            // ignore outside iframe
+          }
+        }
+
+        postTimeline();
+        window.addEventListener('load', postTimeline);
+      })();
+    </script>
+  </body>
+</html>

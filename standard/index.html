@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Slideshow đào tạo từ A-Z Book Content Agent Harness v2 — quy trình làm video bán sách 9:16, tự học và bảo mật công cụ." />
+    <title>Đào Tạo Từ A–Z — Book Content Agent Harness v2 (Bản Chuẩn)</title>
+    <script>
+      if (new URLSearchParams(location.search).get('mode') === 'audience') {
+        document.title = "Book Content Agent Harness v2 — Audience";
+        document.documentElement.classList.add('is-audience-mode');
+      }
+    </script>
+    <script src="../assets/vendor/hyperframes-player.global.js"></script>
+    <script src="../assets/vendor/hyperframes-slideshow.global.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0a0a0a;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      hyperframes-slideshow {
+        display: block;
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        outline: none;
+      }
+      hyperframes-player {
+        position: absolute;
+        inset: 0;
+      }
+      #deck-hub-back {
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 20px;
+        border-radius: 999px;
+        background: rgba(17, 24, 39, 0.86);
+        color: #f8fafc;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        font-size: 19px;
+        font-weight: 700;
+        text-decoration: none;
+        backdrop-filter: blur(8px);
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      #deck-hub-back:hover {
+        background: #0f766e;
+        border-color: #5eead4;
+      }
+      .is-audience-mode #deck-hub-back {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a id="deck-hub-back" href="../" title="Quay về trang chọn bộ slideshow">← Chọn giáo trình khác</a>
+    <hyperframes-slideshow
+      tabindex="0"
+      notes-storage-key="bch-v2-training-deck"
+    >
+      <hyperframes-player
+        interactive
+        src="../web-deck/index.html"
+      ></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+        {
+          "slides": [
+            {
+              "sceneId": "cover",
+              "notes": "Chào mừng học viên đến buổi đào tạo Book Content Agent Harness v2.2 từ A đến Z: hiểu đúng quy trình, tự cài máy mới, tự học gu và làm ra video bán sách 9:16 hoàn chỉnh."
+            },
+            {
+              "sceneId": "why-harness",
+              "fragments": [
+                10.5,
+                11
+              ],
+              "notes": "Giải thích Harness = Quy trình + Trạm gác tự động. Bấm mũi tên phải để mở cột Có Harness v2 và Nguyên tắc vàng."
+            },
+            {
+              "sceneId": "roles",
+              "notes": "Nhấn mạnh người dùng chỉ làm 3 việc quyết định tại các chốt duyệt, không cần nhớ lệnh code."
+            },
+            {
+              "sceneId": "three-tracks",
+              "fragments": [
+                30.4,
+                30.8,
+                31.2
+              ],
+              "notes": "Lần lượt giới thiệu Track A (Phim AI), Track B (Lồng tiếng CapCut), Track C (Chữ động HyperFrames+GSAP)."
+            },
+            {
+              "sceneId": "six-gates",
+              "fragments": [
+                40.5,
+                41
+              ],
+              "notes": "Làm rõ 6 cổng G0–G5 và 2 khóa cứng G1 (Duyệt kịch bản) và G5 (QC 2 lớp)."
+            },
+            {
+              "sceneId": "self-learning",
+              "fragments": [
+                50.4,
+                50.8,
+                51.2
+              ],
+              "notes": "Lõi tự học kích hoạt qua 'Hãy học cách làm' / 'Xem và làm theo', kèm bộ lọc 3 đèn tránh học rác."
+            },
+            {
+              "sceneId": "security-tools",
+              "notes": "Bản v2.2 giữ nguyên 8 hãng lớn uy tín và đóng băng 4 gói công cụ còn lại sang repo moulasilz/bch-* sạch tuyệt đối."
+            },
+            {
+              "sceneId": "az-roadmap",
+              "notes": "Bắt đầu Phần 2: Lộ trình thực chiến A–Z đi qua 8 chặng từ máy trắng cho tới khi cầm video hoàn chỉnh đi chạy Ads."
+            },
+            {
+              "sceneId": "az-step1-install",
+              "fragments": [
+                80.5,
+                81
+              ],
+              "notes": "Chặng 1 cài đặt Windows: nhấp đúp install.cmd -> chạy scripts/bootstrap-tools.cmd -> kiểm tra tools-audit & doctor báo missing: 0."
+            },
+            {
+              "sceneId": "az-step2-init-research",
+              "notes": "Chặng 2–3: tạo dự án sách mới, dạy AI gu mẫu (nếu có) và nạp Research đối thủ + bảng 9 chỉ số Douyin. Bấm khung đỏ bên phải để mở nhánh 9 cột Douyin.",
+              "hotspots": [
+                {
+                  "id": "h-douyin",
+                  "label": "Xem chi tiết 9 cột Douyin",
+                  "target": "douyin-9-metrics",
+                  "region": {
+                    "x": 51,
+                    "y": 24,
+                    "w": 45,
+                    "h": 58
+                  }
+                }
+              ]
+            },
+            {
+              "sceneId": "az-step3-g0-g1",
+              "fragments": [
+                100.4,
+                100.8
+              ],
+              "notes": "Chặng 4: chạy gate0 bóc video mẫu -> AI viết kịch bản 4 phần + kiểm tra validate -> Điểm dừng #1 bạn chốt Duyệt cổng G1."
+            },
+            {
+              "sceneId": "az-step4-tts-visual",
+              "notes": "Chặng 5–6 sau khi G1 mở: tạo giọng Vbee (nhờ cache sửa 1 từ không tốn làm lại cả bài) và tạo hình ảnh theo đúng Track A, B hoặc C."
+            },
+            {
+              "sceneId": "az-step5-capcut-master",
+              "notes": "Chặng 7 ra video thành phẩm: chọn dựng vào CapCut Desktop (nhớ tắt hẳn CapCut trước!) hoặc xuất thẳng Master MP4 1080x1920 kèm ảnh lưới Safe-Zone."
+            },
+            {
+              "sceneId": "az-step6-qc",
+              "notes": "Chặng 8A Điểm dừng #2: QC độc lập 2 lớp (Producer khác Verifier). Phải nghe đủ file audio và xem hết MP4 + Safe-Zone trước khi chốt G5 PASS."
+            },
+            {
+              "sceneId": "az-step7-ads-scale",
+              "fragments": [
+                140.4,
+                140.8
+              ],
+              "notes": "Chặng 8B: đóng gói Ads sạch từ cấm, nhân bản Hook Gen2–Gen4, ghi sổ cắt lỗ $3 / 0 đơn và chạy learn-research rút kinh nghiệm."
+            },
+            {
+              "sceneId": "start-now",
+              "notes": "Tổng kết bắt đầu ngay: 2 nút bấm tương tác ở dưới dẫn thẳng sang Kho 4 câu nhắn mẫu và Kho xử lý 4 lỗi hay gặp nhất.",
+              "hotspots": [
+                {
+                  "id": "h-prompts",
+                  "label": "Xem 4 câu nhắn mẫu cho người mới",
+                  "target": "chat-prompts",
+                  "region": {
+                    "x": 5,
+                    "y": 66,
+                    "w": 42,
+                    "h": 16
+                  }
+                },
+                {
+                  "id": "h-faq",
+                  "label": "Xử lý nhanh 4 lỗi hay gặp nhất",
+                  "target": "troubleshoot-faq",
+                  "region": {
+                    "x": 49,
+                    "y": 66,
+                    "w": 42,
+                    "h": 16
+                  }
+                }
+              ]
+            }
+          ],
+          "slideSequences": [
+            {
+              "id": "douyin-9-metrics",
+              "label": "Chi tiết 9 chỉ số Douyin",
+              "slides": [
+                {
+                  "sceneId": "branch-douyin",
+                  "notes": "Chi tiết 9 cột tiếng Việt khi nhập dữ liệu Douyin. Trọng số cao nhất nằm ở Doanh số và Chỉ số doanh thu. Bấm Backspace quay về Slide 10."
+                }
+              ]
+            },
+            {
+              "id": "chat-prompts",
+              "label": "4 câu nhắn mẫu tiếng Việt",
+              "slides": [
+                {
+                  "sceneId": "branch-prompts",
+                  "notes": "4 câu nhắn tiếng Việt mẫu để copy dán thẳng cho AI trong Antigravity. Bấm Backspace quay về Slide 16."
+                }
+              ]
+            },
+            {
+              "id": "troubleshoot-faq",
+              "label": "Xử lý 4 lỗi hay gặp",
+              "slides": [
+                {
+                  "sceneId": "branch-faq",
+                  "notes": "Giải thích nhanh 4 tình huống học viên mới hay gặp nhất (chặn script .ps1, WARN Vbee, khóa GATE LOCK, CapCut đang mở). Bấm Backspace quay về Slide 16."
+                }
+              ]
+            }
+          ]
+        }
+      </script>
+    </hyperframes-slideshow>
+    <script>
+      window.addEventListener('load', function () {
+        var ss = document.querySelector('hyperframes-slideshow');
+        if (ss && typeof ss.focus === 'function') {
+          ss.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Giáo trình nhập môn từ con số 0 dành cho người chỉ mới biết chat AI: hiểu Antigravity, Claude Code, Codex, cài đặt bằng chuột và câu chat đầu tiên." />
+    <title>Nhập Môn Từ Con Số 0 — Book Content Agent Harness v2</title>
+    <script>
+      if (new URLSearchParams(location.search).get('mode') === 'audience') {
+        document.title = "Nhập Môn Từ Con Số 0 — Audience";
+        document.documentElement.classList.add('is-audience-mode');
+      }
+    </script>
+    <script src="../assets/vendor/hyperframes-player.global.js"></script>
+    <script src="../assets/vendor/hyperframes-slideshow.global.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0a0a0a;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      hyperframes-slideshow {
+        display: block;
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        outline: none;
+      }
+      hyperframes-player {
+        position: absolute;
+        inset: 0;
+      }
+      #deck-hub-back {
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 20px;
+        border-radius: 999px;
+        background: rgba(17, 24, 39, 0.86);
+        color: #f8fafc;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        font-size: 19px;
+        font-weight: 700;
+        text-decoration: none;
+        backdrop-filter: blur(8px);
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      #deck-hub-back:hover {
+        background: #0f766e;
+        border-color: #5eead4;
+      }
+      .is-audience-mode #deck-hub-back {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a id="deck-hub-back" href="../" title="Quay về trang chọn bộ slideshow">← Chọn giáo trình khác</a>
+    <hyperframes-slideshow
+      tabindex="0"
+      notes-storage-key="bch-v2-zero-to-ai-deck"
+    >
+      <hyperframes-player
+        interactive
+        src="../web-deck-zero/index.html"
+      ></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+        {
+          "slides": [
+            {
+              "sceneId": "zero-cover",
+              "notes": "Chào mừng học viên mới 100%! Bài học 10 phút này giải thích bằng tiếng Việt đời thường: Chat AI khác AI Agent thế nào, Antigravity/Claude Code/Codex là gì, và 5 bước bấm chuột làm quen từ con số 0."
+            },
+            {
+              "sceneId": "chat-vs-agent",
+              "fragments": [
+                10.5,
+                11
+              ],
+              "notes": "Điểm mấu chốt để hiểu ngay: ChatGPT/Gemini web giống người tư vấn qua điện thoại; Antigravity/Claude Code giống nhân viên ngồi trực tiếp trên máy tính bạn."
+            },
+            {
+              "sceneId": "three-ai-names",
+              "fragments": [
+                20.4,
+                20.8,
+                21.2
+              ],
+              "notes": "Giải thích 3 cái tên hay nghe: Antigravity (Khuyên dùng #1), Claude Code trong VS Code (Lựa chọn #2), Codex (không cần dùng). Bấm banner đỏ bên dưới để xem Bảng Chọn Nhanh 30 Giây.",
+              "hotspots": [
+                {
+                  "id": "h-choose-app",
+                  "label": "Mở Bảng Chọn Nhanh Antigravity vs Claude Code",
+                  "target": "choose-app",
+                  "region": {
+                    "x": 3,
+                    "y": 78,
+                    "w": 94,
+                    "h": 10
+                  }
+                }
+              ]
+            },
+            {
+              "sceneId": "inside-the-app",
+              "fragments": [
+                30.5,
+                31
+              ],
+              "notes": "Cho học viên nhìn trước 3 vùng của giao diện AI Agent để mở app lên không bị choáng bởi chữ tiếng Anh: Cây thư mục bên trái, Khung chat tiếng Việt chính giữa, và Hộp chạy lệnh kèm nút Allow phía dưới."
+            },
+            {
+              "sceneId": "computer-vocab",
+              "fragments": [
+                40.5,
+                41
+              ],
+              "notes": "Dịch 6 thuật ngữ máy tính sang tiếng Việt bình dân: GitHub (Download ZIP), Workspace, Node.js/FFmpeg, Terminal, Skill/Harness và file .env. Bấm banner bên dưới để xử lý nỗi sợ màn hình đen.",
+              "hotspots": [
+                {
+                  "id": "h-black-screen",
+                  "label": "Xem hướng dẫn xử lý màn hình đen & cảnh báo Windows",
+                  "target": "black-screen",
+                  "region": {
+                    "x": 3,
+                    "y": 78,
+                    "w": 94,
+                    "h": 10
+                  }
+                }
+              ]
+            },
+            {
+              "sceneId": "install-step-a",
+              "fragments": [
+                50.5,
+                51
+              ],
+              "notes": "Cách tải và cài đặt không cần gõ dòng lệnh Git: cài 4 app miễn phí theo kiểu bấm Next -> Finish, sau đó lên GitHub bấm nút xanh Code -> Download ZIP rồi giải nén vào ổ D."
+            },
+            {
+              "sceneId": "install-step-b",
+              "fragments": [
+                60.5,
+                61
+              ],
+              "notes": "Chạy nhấp đúp install.cmd rồi bootstrap-tools.cmd, sau đó đọc kết quả theo 3 màu đèn giao thông để biết máy đã sẵn sàng."
+            },
+            {
+              "sceneId": "first-conversation",
+              "fragments": [
+                70.5,
+                71
+              ],
+              "notes": "Hướng dẫn 3 cú click mở thư mục bằng File -> Open Folder và câu chat tiếng Việt đầu tiên copy dán thẳng vào khung chat."
+            },
+            {
+              "sceneId": "safe-habits",
+              "fragments": [
+                80.4,
+                80.8,
+                81.2
+              ],
+              "notes": "3 thói quen giúp người mới tuyệt đối an toàn: không lo hỏng file gốc, thử miễn phí bằng dry-run trước khi tốn tiền, và bí đâu hỏi AI đó. Bấm banner để mở 4 câu nhắn cứu nguy.",
+              "hotspots": [
+                {
+                  "id": "h-beginner-prompts",
+                  "label": "Xem 4 câu nhắn Cứu Nguy & Hỏi Đường cho người mới",
+                  "target": "beginner-prompts",
+                  "region": {
+                    "x": 3,
+                    "y": 78,
+                    "w": 94,
+                    "h": 10
+                  }
+                }
+              ]
+            },
+            {
+              "sceneId": "ready-for-az",
+              "notes": "Chúc mừng học viên đã hoàn thành bước nhập môn! Bấm 'Chọn giáo trình khác' phía trên màn hình để sang ngay Bộ Thực Chiến A–Z (16 slide) hoặc đọc tài liệu 00A–06."
+            }
+          ],
+          "slideSequences": [
+            {
+              "id": "choose-app",
+              "label": "Bảng chọn nhanh Antigravity vs Claude Code",
+              "slides": [
+                {
+                  "sceneId": "branch-choose-app",
+                  "notes": "So sánh chi tiết Antigravity và Claude Code trên 4 tiêu chí dễ hiểu cho người không rành IT. Nhấn Backspace để quay về Slide 03."
+                }
+              ]
+            },
+            {
+              "id": "black-screen",
+              "label": "Giải thích màn hình đen & cảnh báo Windows",
+              "slides": [
+                {
+                  "sceneId": "branch-black-screen",
+                  "notes": "Trấn an 4 tình huống hay làm người mới giật mình (màn hình đen, Windows protected your PC, nút Allow, WARN màu vàng). Nhấn Backspace quay về Slide 05."
+                }
+              ]
+            },
+            {
+              "id": "beginner-prompts",
+              "label": "4 câu nhắn cứu nguy cho người mới 100%",
+              "slides": [
+                {
+                  "sceneId": "branch-beginner-prompts",
+                  "notes": "4 câu nhắn mẫu copy dán thẳng khi mới mở app lần đầu hoặc gặp lỗi. Nhấn Backspace quay về Slide 09."
+                }
+              ]
+            }
+          ]
+        }
+      </script>
+    </hyperframes-slideshow>
+    <script>
+      window.addEventListener('load', function () {
+        var ss = document.querySelector('hyperframes-slideshow');
+        if (ss && typeof ss.focus === 'function') {
+          ss.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

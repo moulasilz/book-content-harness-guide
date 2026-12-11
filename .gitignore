@@ -1,0 +1,6 @@
+.hyperframes/
+node_modules/
+Thumbs.db
+.DS_Store
+.env
+.env.*
